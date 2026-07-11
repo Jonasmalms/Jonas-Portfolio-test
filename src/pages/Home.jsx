@@ -22,7 +22,7 @@ function Home() {
                 </p>
             </section>
 
-            <section id="work" className="max-w-5xl mx-auto px-5 pb-20">
+            <section id="work" className="scroll-mt-20 max-w-5xl mx-auto px-5 pb-20">
                 <h2 className="text-2xl font-medium text-text-primary mb-8">Selected work</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {cases.map((caseItem) => (
@@ -31,7 +31,7 @@ function Home() {
                 </div>
             </section>
 
-            <section id="skills" className="bg-card border-y border-cream-300">
+            <section id="skills" className="scroll-mt-20 bg-card border-y border-cream-300">
                 <div className="max-w-5xl mx-auto px-5 py-16">
                     <h2 className="text-2xl font-medium text-text-primary mb-8">Skills</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
@@ -53,7 +53,7 @@ function Home() {
                 </div>
             </section>
 
-            <section id="contact" className="max-w-5xl mx-auto px-5 py-16">
+            <section id="contact" className="scroll-mt-20 max-w-5xl mx-auto px-5 py-16">
                 <h2 className="text-2xl font-medium text-text-primary mb-4">Get in touch</h2>
                 <p className="text-base text-text-secondary mb-6">
                     Open to collaborations and new opportunities.
