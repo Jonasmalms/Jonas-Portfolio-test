@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-function ImageGallery({ images }) {
+function ImageGallery({ images = [] }) {
     const [lightboxIndex, setLightboxIndex] = useState(null);
 
     const closeLightbox = () => setLightboxIndex(null);
@@ -12,6 +12,34 @@ function ImageGallery({ images }) {
     const showNext = () => {
         setLightboxIndex((i) => (i < images.length - 1 ? i + 1 : 0));
     };
+
+    useEffect(() => {
+        if (lightboxIndex === null) return;
+
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                setLightboxIndex(null);
+            }
+            if (event.key === 'ArrowLeft') {
+                setLightboxIndex((i) => (i > 0 ? i - 1 : images.length - 1));
+            }
+            if (event.key === 'ArrowRight') {
+                setLightboxIndex((i) => (i < images.length - 1 ? i + 1 : 0));
+            }
+        };
+
+        document.body.style.overflow = 'hidden';
+        document.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.body.style.overflow = '';
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [lightboxIndex, images.length]);
+
+    if (images.length === 0) {
+        return <p className="text-text-secondary">No images available for this case.</p>;
+    }
 
     return (
         <>
