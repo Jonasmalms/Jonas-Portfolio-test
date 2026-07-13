@@ -92,13 +92,15 @@ src/
 │   └── cases.js                 # case metadata — edit when adding projects
 ├── pages/
 │   ├── Home.jsx                 # overview: hero, case grid, skills, contact
-│   └── CaseDetail.jsx           # per-case page with image gallery
+│   ├── CaseDetail.jsx           # per-case page with image gallery
+│   └── NotFound.jsx             # 404 page
 ├── components/
 │   ├── Button/
 │   ├── Navbar/
 │   ├── CaseCard/
 │   ├── ImageGallery/            # grid + click-to-enlarge lightbox
-│   └── TagList/
+│   ├── TagList/
+│   └── ScrollToTop/             # scroll reset on route change
 ├── App.jsx                      # routes
 ├── index.jsx                    # BrowserRouter entry
 ├── index.css                    # design tokens
@@ -136,10 +138,4 @@ Build for production:
 npm run build
 ```
 
-Output goes to `src/dist/`. Deploy to Vercel, Netlify, or any static host — images in `src/public/` are included automatically.
-
----
-
-## Legacy pricing demo
-
-The original pricing card demo (`src/pages/Pricing.jsx`) is kept for reference but is not routed. The portfolio replaces it as the main app.
+Output goes to `src/dist/` (gitignored). Deploy to Vercel, Netlify, or any static host — images in `src/public/` are included automatically.
