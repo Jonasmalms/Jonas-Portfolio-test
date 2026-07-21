@@ -28,8 +28,8 @@ function Contact() {
             Let’s talk about the hard problems.
           </h1>
           <p className="mt-5 text-lg text-text-secondary m-0 max-w-xl">
-            Open to product design roles and collaborations where research, accessibility, and systems thinking matter.
-            Prefer email — I read everything.
+            Open to product design roles where research, UX/UI craft, and accessibility matter. Prefer email — I read
+            everything.
           </p>
           <p className="mt-4 m-0">
             <a href={`mailto:${site.email}`} className="text-accent font-medium no-underline hover:underline">

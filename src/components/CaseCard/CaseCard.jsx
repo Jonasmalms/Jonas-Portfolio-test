@@ -24,7 +24,7 @@ function CaseCard({ caseItem, featured = false, index = 0 }) {
           <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
             <p className="m-0 text-xs font-medium uppercase tracking-[0.14em] text-teal-400">
               {caseItem.client}
-              {caseItem.teaser ? ' · Confidential' : ''}
+              {caseItem.kind === 'experience' ? ' · Experience' : ''}
             </p>
             <p className="m-0 text-xs text-stone-200/90">{caseItem.year}</p>
           </div>
@@ -33,7 +33,13 @@ function CaseCard({ caseItem, featured = false, index = 0 }) {
           <h3 className="font-display text-2xl font-semibold tracking-tight text-text-primary m-0 group-hover:text-accent transition-colors">
             {caseItem.shortTitle || caseItem.title}
           </h3>
-          <p className="mt-2 mb-4 max-w-2xl text-base text-text-secondary">{caseItem.summary}</p>
+          <p className="mt-2 mb-3 max-w-2xl text-base text-text-secondary">{caseItem.summary}</p>
+          {caseItem.brief?.changed && (
+            <p className="mb-4 max-w-2xl text-sm text-text-primary m-0 border-l-2 border-accent pl-3">
+              <span className="text-xs uppercase tracking-[0.12em] text-accent block mb-1">Outcome</span>
+              {caseItem.brief.changed}
+            </p>
+          )}
           <TagList tags={caseItem.tags} />
         </div>
       </Link>

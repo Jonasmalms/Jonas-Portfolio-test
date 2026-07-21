@@ -111,6 +111,20 @@
     max-width: 42rem;
   }
 
+  /* Quiet horizontal scroll affordance for case TOC on small screens */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-slate-500) 40%, transparent);
+    border-radius: 999px;
+  }
+
   .reveal {
     opacity: 0;
     transform: translateY(18px);

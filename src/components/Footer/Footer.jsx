@@ -8,7 +8,7 @@ function Footer() {
         <div>
           <p className="font-display text-2xl font-semibold tracking-tight m-0">{site.name}</p>
           <p className="mt-3 max-w-sm text-sm text-text-inverse-muted m-0">
-            Product designer making energy and decision-dense systems understandable.
+            Product Designer (UX/UI) — clear, usable, accessible experiences.
           </p>
         </div>
         <div>

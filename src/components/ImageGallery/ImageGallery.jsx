@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
+import AnnotatedFigure from '../AnnotatedFigure/AnnotatedFigure';
 
-function ImageGallery({ images = [] }) {
+function ImageGallery({ images = [], layout = 'stack' }) {
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   useEffect(() => {
@@ -30,28 +31,18 @@ function ImageGallery({ images = [] }) {
 
   return (
     <>
-      <div className="space-y-10">
+      <div className={layout === 'stack' ? 'space-y-16 sm:space-y-20' : 'grid grid-cols-1 gap-10 sm:grid-cols-2'}>
         {images.map((image, index) => (
-          <figure key={image.src} className="m-0">
-            <button
-              type="button"
-              onClick={() => setLightboxIndex(index)}
-              className="group relative block w-full overflow-hidden border-0 bg-slate-900 p-0 text-left cursor-zoom-in"
-            >
-              <img
-                src={image.src}
-                alt={image.alt}
-                loading="lazy"
-                className="block w-full h-auto transition duration-500 group-hover:opacity-95"
-              />
-              <span className="pointer-events-none absolute bottom-3 right-3 bg-slate-950/70 px-2 py-1 text-xs text-stone-100 opacity-0 transition group-hover:opacity-100">
-                Expand
-              </span>
-            </button>
-            {image.caption && (
-              <figcaption className="mt-3 max-w-3xl text-sm text-text-secondary">{image.caption}</figcaption>
-            )}
-          </figure>
+          <AnnotatedFigure
+            key={image.src}
+            image={{
+              ...image,
+              step: image.step ?? index + 1,
+              onExpand: () => setLightboxIndex(index),
+            }}
+            index={index}
+            featured={layout === 'stack' && index === 0}
+          />
         ))}
       </div>
 
@@ -85,7 +76,7 @@ function ImageGallery({ images = [] }) {
           <img
             src={images[lightboxIndex].src}
             alt={images[lightboxIndex].alt}
-            className="max-h-[90vh] max-w-full object-contain"
+            className="max-h-[85vh] max-w-full object-contain"
             onClick={(e) => e.stopPropagation()}
           />
           <button
@@ -99,6 +90,11 @@ function ImageGallery({ images = [] }) {
           >
             ›
           </button>
+          {(images[lightboxIndex].caption || images[lightboxIndex].alt) && (
+            <p className="absolute bottom-4 left-1/2 max-w-xl -translate-x-1/2 px-4 text-center text-sm text-stone-200">
+              {images[lightboxIndex].caption || images[lightboxIndex].alt}
+            </p>
+          )}
         </div>
       )}
     </>

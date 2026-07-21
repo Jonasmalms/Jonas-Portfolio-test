@@ -1,19 +1,18 @@
 export const site = {
   name: 'Jonas Malm',
-  role: 'Product Designer',
+  role: 'Product Designer (UX/UI)',
   location: 'Stockholm',
-  // Confirm before production deploy if this address is not monitored.
   email: 'hello@jonasmalm.se',
   linkedin: 'https://www.linkedin.com/in/jonas-malm/',
-  website: 'https://jonasmalm.se',
-  title: 'Jonas Malm — Product Designer',
+  website: 'https://www.malmdesign.se',
+  title: 'Jonas Malm — Product Designer (UX/UI)',
   description:
-    'Product designer who makes energy, fintech, and other decision-dense systems understandable — through research, accessibility, and sharp interaction craft.',
+    'Product Designer (UX/UI) focused on clear, usable, accessible experiences — research, flows, interface design, and WCAG-minded decisions. Currently at St1.',
   positioning: {
-    eyebrow: 'Product Designer · Stockholm',
-    headline: 'I make energy systems make sense.',
+    eyebrow: 'Product Designer · UX/UI · Stockholm · Currently at St1',
+    headline: 'I make complex products clear, usable, and accessible.',
     subhead:
-      'I design decision-dense products where clarity compounds: battery controls, data-heavy views, and accessible flows that turn complexity into confident action.',
+      'End-to-end UX/UI — from research and flows to high-fidelity interface design and WCAG-minded decisions — in collaboration with developers and stakeholders.',
   },
   nav: [
     { label: 'Home', to: '/' },
@@ -22,24 +21,33 @@ export const site = {
     { label: 'Resume', to: '/resume' },
     { label: 'Contact', to: '/contact' },
   ],
+  /**
+   * Capability pillars — honest scope, not buzzwords.
+   */
   approach: [
     {
-      title: 'Start from the decision',
-      body: 'I map the moment a user must choose — then remove noise until the next right action is obvious.',
+      title: 'Research & usability',
+      body: 'Interviews, usability testing, and synthesis that change what we design — not research theater.',
     },
     {
-      title: 'Research that changes the roadmap',
-      body: 'I treat interviews as decision instruments: wrong assumptions out, prioritized bets in.',
+      title: 'Flows → interface',
+      body: 'User flows, wireframes, and high-fidelity prototypes that turn complexity into clear next actions.',
     },
     {
-      title: 'Accessibility as product quality',
-      body: 'Contrast, semantics, keyboard paths, and cognitive load are design requirements — not polish.',
+      title: 'Accessibility as craft',
+      body: 'WCAG-minded decisions, audits, and inclusive improvements treated as product quality — not polish.',
     },
     {
-      title: 'Ship with engineering, not at engineering',
-      body: 'Component thinking, clear states, and constraints-first collaboration so handover saves time.',
+      title: 'Build with the team',
+      body: 'Close collaboration with developers and stakeholders so designs survive contact with real constraints.',
     },
   ],
+  currentRole: {
+    company: 'St1',
+    title: 'UX/UI Design Specialist',
+    summary:
+      'I work across research, interface design, accessibility, and collaboration with developers and stakeholders on energy-transition digital products. Detailed project case studies are published when work is cleared for the portfolio.',
+  },
 };
 
 export const approachPrinciples = site.approach;
