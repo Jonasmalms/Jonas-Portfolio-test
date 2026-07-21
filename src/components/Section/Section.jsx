@@ -9,7 +9,7 @@ function Section({
   wide = false,
 }) {
   return (
-    <section id={id} className={`scroll-mt-24 py-14 sm:py-20 ${className}`}>
+    <section id={id} className={`scroll-mt-32 py-14 sm:py-20 ${className}`}>
       <div className={`mx-auto px-5 ${wide ? 'max-w-6xl' : 'max-w-3xl'}`}>
         {(eyebrow || title) && (
           <Reveal className="mb-8">

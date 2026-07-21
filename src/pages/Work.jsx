@@ -1,4 +1,5 @@
 import CaseCard from '../components/CaseCard/CaseCard';
+import CompactCaseLink from '../components/CompactCaseLink/CompactCaseLink';
 import Reveal from '../components/Reveal/Reveal';
 import Seo from '../components/Seo/Seo';
 import { getPrimaryCases, getSecondaryCases } from '../data/cases';
@@ -22,8 +23,7 @@ function Work() {
             Selected case studies
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-text-secondary m-0">
-            Primary proofs first. Supporting and academic work is labeled clearly. St1 project details stay confidential
-            — see current experience instead of a fabricated case.
+            Primary proofs first. Supporting work is listed compactly. St1 stays as experience — not a fabricated case.
           </p>
         </Reveal>
       </section>
@@ -34,7 +34,7 @@ function Work() {
         </Reveal>
         <div className="grid grid-cols-1 gap-14">
           {primary.map((caseItem, index) => (
-            <CaseCard key={caseItem.slug} caseItem={caseItem} featured={index === 0} index={index} />
+            <CaseCard key={caseItem.slug} caseItem={caseItem} featured index={index} />
           ))}
         </div>
       </section>
@@ -54,11 +54,14 @@ function Work() {
 
       <section className="mx-auto max-w-6xl px-5 py-16 pb-20">
         <Reveal>
-          <h2 className="font-display text-2xl font-semibold m-0 mb-8">Supporting & earlier</h2>
+          <h2 className="font-display text-2xl font-semibold m-0 mb-2">Supporting & earlier</h2>
+          <p className="text-text-secondary m-0 mb-6 max-w-xl">
+            Listed for completeness — not weighted equally with primary proofs.
+          </p>
         </Reveal>
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2">
-          {secondary.map((caseItem, index) => (
-            <CaseCard key={caseItem.slug} caseItem={caseItem} index={index} />
+        <div>
+          {secondary.map((caseItem) => (
+            <CompactCaseLink key={caseItem.slug} caseItem={caseItem} />
           ))}
         </div>
       </section>

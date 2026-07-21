@@ -111,6 +111,11 @@
     max-width: 42rem;
   }
 
+  /* Quiet horizontal scroll affordance for case TOC on small screens */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
   .reveal {
     opacity: 0;
     transform: translateY(18px);

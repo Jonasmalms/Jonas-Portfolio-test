@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Button from '../components/Button/Button';
 import CaseCard from '../components/CaseCard/CaseCard';
+import CompactCaseLink from '../components/CompactCaseLink/CompactCaseLink';
 import Reveal from '../components/Reveal/Reveal';
 import Seo from '../components/Seo/Seo';
 import { getPrimaryCases, getSecondaryCases } from '../data/cases';
@@ -129,13 +130,16 @@ function Home() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent m-0">
               Also in the archive
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight m-0 mb-10">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight m-0 mb-4">
               Supporting and earlier work
             </h2>
+            <p className="text-text-secondary m-0 mb-8 max-w-xl">
+              Kept visible, not elevated to primary proof.
+            </p>
           </Reveal>
-          <div className="grid grid-cols-1 gap-12 sm:grid-cols-2">
-            {secondary.map((caseItem, index) => (
-              <CaseCard key={caseItem.slug} caseItem={caseItem} index={index} />
+          <div>
+            {secondary.map((caseItem) => (
+              <CompactCaseLink key={caseItem.slug} caseItem={caseItem} />
             ))}
           </div>
         </section>
