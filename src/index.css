@@ -116,6 +116,15 @@
     scrollbar-width: thin;
   }
 
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-slate-500) 40%, transparent);
+    border-radius: 999px;
+  }
+
   .reveal {
     opacity: 0;
     transform: translateY(18px);

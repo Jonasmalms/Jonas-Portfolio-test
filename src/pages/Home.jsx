@@ -34,27 +34,28 @@ function Home() {
           </Reveal>
 
           <Reveal delay={120} className="mt-16 sm:mt-20">
-            <div className="relative overflow-hidden bg-slate-900 aspect-[16/10] sm:aspect-[21/9]">
+            <div className="overflow-hidden bg-slate-900 aspect-[16/10] sm:aspect-[21/9] ring-1 ring-border">
               <img
                 src="/cases/greenely-history/cover.webp"
                 alt="Greenely battery history visualization — selected work preview"
-                className="h-full w-full object-cover opacity-90"
+                className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                <p className="m-0 text-xs font-semibold uppercase tracking-[0.16em] text-teal-400">
+            </div>
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="m-0 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                   Selected proof · Greenely
                 </p>
-                <p className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-white m-0 max-w-xl">
+                <p className="mt-2 font-display text-xl sm:text-2xl font-semibold text-text-primary m-0 max-w-xl">
                   Making battery behavior understandable for non-experts
                 </p>
-                <Link
-                  to="/work/greenely-history-graph"
-                  className="mt-4 inline-flex text-sm font-medium text-stone-100 underline-offset-4 hover:underline"
-                >
-                  Read the case study
-                </Link>
               </div>
+              <Link
+                to="/work/greenely-history-graph"
+                className="text-sm font-medium text-accent underline-offset-4 hover:underline"
+              >
+                Read the case study
+              </Link>
             </div>
           </Reveal>
         </div>
