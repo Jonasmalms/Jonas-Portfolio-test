@@ -24,7 +24,7 @@ function CaseCard({ caseItem, featured = false, index = 0 }) {
           <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
             <p className="m-0 text-xs font-medium uppercase tracking-[0.14em] text-teal-400">
               {caseItem.client}
-              {caseItem.teaser ? ' · Confidential' : ''}
+              {caseItem.kind === 'experience' ? ' · Experience' : ''}
             </p>
             <p className="m-0 text-xs text-stone-200/90">{caseItem.year}</p>
           </div>

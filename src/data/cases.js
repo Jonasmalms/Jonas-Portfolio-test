@@ -16,10 +16,32 @@ export const cases = [
     heroImage: '/cases/greenely-research/cover.webp',
     coverImage: '/cases/greenely-research/cover.webp',
     tags: ['UX Research', 'Energy', 'MLP', 'Accessibility'],
+    kind: 'case',
+    tier: 'primary',
     featured: true,
     order: 1,
+    brief: {
+      did: 'Planned and ran six usability sessions; synthesized and prioritized recommendations for Product and Design.',
+      changed: 'Scheduling, state-of-charge display, and time-remaining were pulled into the next sprint.',
+      measured:
+        'Stakeholders estimated faster setup and fewer “when will it finish?” support questions — production metrics remain internal.',
+    },
+    insightActions: [
+      {
+        insight: 'Users didn’t know when charging would finish.',
+        action: 'Prioritized time-remaining feedback as a clarity fix for the MLP.',
+      },
+      {
+        insight: 'People wanted overnight charging when prices are lowest.',
+        action: 'Elevated delayed-start scheduling into near-term roadmap recommendations.',
+      },
+      {
+        insight: 'Battery health optimization was a trust requirement, not a nice-to-have.',
+        action: 'Recommended making health-aware defaults part of the lovable first experience.',
+      },
+    ],
     meta: {
-      role: 'UX Researcher',
+      role: 'UX Researcher (Product Design contribution)',
       team: 'Lee Georges (notes & design), Pierre Fosto (product management)',
       timeline: 'Pre-MLP validation sprint',
       platform: 'iOS / Android app',
@@ -195,10 +217,32 @@ export const cases = [
     heroImage: '/cases/greenely-history/cover.webp',
     coverImage: '/cases/greenely-history/cover.webp',
     tags: ['Product Design', 'Data Viz', 'Interaction', 'Energy'],
+    kind: 'case',
+    tier: 'primary',
     featured: true,
     order: 2,
+    brief: {
+      did: 'Explored and iterated the battery history graph (~50 versions); aligned visual language with stakeholders.',
+      changed: 'Text labels and stronger selected-state cues replaced ambiguous iconography; design accepted into the app.',
+      measured:
+        'Internal non-expert reviews reported quick understanding with minimal instruction — quantified product metrics not shared publicly.',
+    },
+    insightActions: [
+      {
+        insight: 'Icons for charging/discharging added noise more than clarity.',
+        action: 'Replaced icons with explicit Charging / Discharging labels plus a selected-state indicator.',
+      },
+      {
+        insight: 'Users asked “which state am I looking at?” as often as they asked about the data.',
+        action: 'Strengthened selected-stack emphasis so the active series is unmistakable.',
+      },
+      {
+        insight: 'Inflow/outflow was easy to imply and hard to prove with color alone.',
+        action: 'Made energy source and destination structure explicit in the chart encoding.',
+      },
+    ],
     meta: {
-      role: 'Product Designer (intern)',
+      role: 'Product Designer — UX/UI',
       team: 'Product stakeholders + cross-functional reviewers',
       timeline: 'Multi-iteration design cycle (~50 versions)',
       platform: 'Mobile app module',
@@ -374,10 +418,27 @@ export const cases = [
     heroImage: '/cases/greenely-onboarding/cover.webp',
     coverImage: '/cases/greenely-onboarding/cover.webp',
     tags: ['Onboarding', 'UX Writing', 'Cognitive load', 'Mobile'],
+    kind: 'case',
+    tier: 'secondary',
     featured: false,
     order: 3,
+    brief: {
+      did: 'Designed an onboarding path using progressive disclosure for battery feature discovery.',
+      changed: 'Sequenced education around first successful action instead of a comprehensive feature tour.',
+      measured: 'Intended for activation/funnel validation after release — public metrics not available.',
+    },
+    insightActions: [
+      {
+        insight: 'Front-loading the full battery mental model increased drop risk.',
+        action: 'One idea per step, tied to a nearby action.',
+      },
+      {
+        insight: 'Playfulness helped memory only when it didn’t compete with instructional precision.',
+        action: 'Kept tone informative first; delight second.',
+      },
+    ],
     meta: {
-      role: 'Product Designer',
+      role: 'Product Designer — UX/UI',
       team: 'Greenely product & design',
       timeline: 'Feature onboarding design',
       platform: 'Mobile app',
@@ -499,122 +560,84 @@ export const cases = [
   },
   {
     slug: 'st1-energy-transition',
-    title: 'St1 — designing for energy transition at scale',
-    shortTitle: 'St1 (Confidential)',
+    title: 'St1 — UX/UI Design Specialist',
+    shortTitle: 'St1 Experience',
     client: 'St1',
-    year: '2025–2026',
-    status: 'Ongoing · limited public detail',
+    year: '2025–Present',
+    status: 'Ongoing · confidential projects',
     summary:
-      'Current role: research, UX/UI, and accessibility for an energy transition company across the Nordics and UK. Public case studies publish as work clears production and confidentiality.',
+      'Current role as UX/UI Design Specialist: research, UX/UI design, accessibility, and collaboration with developers and stakeholders on energy-transition digital products. Project specifics remain confidential until cleared for publication.',
     heroImage: '/cases/st1/cover.webp',
     coverImage: '/cases/st1/cover.webp',
-    tags: ['Product Design', 'Research', 'Accessibility', 'Energy'],
-    featured: true,
-    order: 3,
-    teaser: true,
+    tags: ['UX/UI', 'Research', 'Accessibility', 'Energy'],
+    kind: 'experience',
+    tier: 'experience',
+    featured: false,
+    order: 99,
+    teaser: false,
     meta: {
-      role: 'Product Designer — Research / UX / UI / A11y',
+      role: 'UX/UI Design Specialist',
       team: 'Cross-functional product teams at St1',
       timeline: 'Ongoing',
-      platform: 'Digital products across St1’s energy portfolio',
+      platform: 'Digital products in an energy-transition context',
+    },
+    experience: {
+      companyIntro:
+        'St1 is an energy transition company operating in Finland, Sweden, Norway, and the United Kingdom — spanning fuels, renewables, and consumer brands alongside major transition projects.',
+      responsibilities: [
+        'UX research and usability work as part of the product design process',
+        'User flows, wireframes, and high-fidelity prototypes',
+        'UI / visual interface design',
+        'Accessibility considerations, including WCAG-minded decisions and audits where applicable',
+        'Usability improvements for clearer, more inclusive experiences',
+        'Collaboration with developers on feasible, high-quality implementation',
+        'Collaboration with stakeholders to align user needs with business and operational constraints',
+      ],
+      methods: [
+        'Discovery and definition within cross-functional teams',
+        'Flow mapping and iterative prototyping',
+        'Interface design with accessibility in mind from early stages',
+        'Critique, feedback, and handoff suited to engineering collaboration',
+      ],
+      note: 'Detailed problem statements, research findings, interface artifacts, and outcomes for specific St1 projects are not published here while work remains confidential. Cleared case studies will be added to this portfolio when allowed.',
     },
     sections: {
-      context: `St1 is an energy transition company operating in Finland, Sweden, Norway, and the United Kingdom. Its portfolio spans oil products, biogas, Sustainable Aviation Fuel, renewable diesel, solar power, and major transition projects — plus consumer brands such as Ploq and réal mat. Between 2010–2015 St1 acquired Shell’s Nordic retail sites; by 2025 those sites were rebranded to St1.`,
-      problem: `Energy transition products sit at the intersection of regulated infrastructure, consumer behavior, and long-horizon climate goals. Design work must reconcile operational complexity with interfaces people can actually use — often under confidentiality and production constraints.`,
-      businessGoals: [
-        'Support St1’s transition narrative with digital experiences that are clear and trustworthy',
-        'Raise accessibility quality as a default for broad public audiences',
-        'Ship production-ready UX that survives real operational constraints',
-      ],
-      userGoals: [
-        'Complete energy-related tasks without decoding industry jargon',
-        'Trust information that affects mobility, home energy, or purchases',
-        'Access services regardless of ability or device',
-      ],
-      constraints: [
-        'Confidentiality — detailed artifacts publish after production clearance',
-        'Multi-market context (Nordics + UK)',
-        'Brand and legacy system complexity after large-scale rebranding',
-        'Accessibility expectations for public-facing energy services',
-      ],
-      roleDetail: `At St1 I work across research, UX, UI, and accessibility — end-to-end product design in an energy transition context. Specific problem statements, metrics, and interface details remain internal until projects are cleared for portfolio publication.`,
-      research: {
-        questions: ['[Add research questions when case is cleared for publication]'],
-        methods: ['Research, UX, UI, and accessibility practice as part of ongoing product work'],
-        whatSurprised: '[Add after clearance]',
-        wrongAssumptions: '[Add after clearance]',
-      },
-      insights: [
-        {
-          quote: 'Public detail limited while work is in production.',
-          implication: 'This page is a professional placeholder for confidential work — not empty process theater.',
-        },
-      ],
-      principles: [
-        'Clarity under complexity',
-        'Accessibility by default',
-        'Evidence before ornament',
-        'Ship when real users can benefit — then tell the story',
-      ],
-      opportunities: ['[Add opportunity areas when cleared]'],
-      strategy: `Prioritize production impact and accessibility leadership inside St1; publish deep case studies once legal/product clearance allows — the same standard I expect from designers at top product companies.`,
-      hypotheses: ['[Add]'],
-      exploration: `Visual explorations and product frames below are representative of ongoing work-in-progress shared publicly as “coming soon” on the previous portfolio — not a full decision log.`,
-      iterations: '[Add iteration narrative when cleared]',
-      decisions: [
-        {
-          title: 'Hold detailed narrative until production clearance',
-          why: 'Respect confidentiality while still signaling domain and craft focus',
-        },
-      ],
-      tradeoffs: [
-        {
-          choice: 'Portfolio completeness vs. professional confidentiality',
-          decision: 'Teaser now, deep case later',
-          rationale: 'Hiring managers prefer honest constraints over fabricated stories',
-        },
-      ],
-      accessibility: [
-        'Accessibility is an explicit part of the St1 role scope (A11y alongside Research/UX/UI)',
-        'Detailed WCAG decisions and audits will be published with cleared case studies — [Add artifacts here]',
-      ],
-      collaboration: `Cross-functional collaboration with product, engineering, and stakeholders across St1’s markets — [Add team detail when cleared].`,
-      engineering: '[Add engineering collaboration notes when cleared]',
-      validation: '[Add validation approach when cleared]',
-      results: [
-        {
-          label: 'Status',
-          value: 'Ongoing production work — public case studies uploaded when live and cleared',
-        },
-        {
-          label: 'Impact metrics',
-          value: '[Add measurable outcome here]',
-        },
-      ],
-      businessImpact: '[Add when cleared]',
-      userImpact: '[Add when cleared]',
+      // Kept minimal so CaseDetail experience mode does not depend on fake narrative.
+      context: '',
+      problem: '',
+      businessGoals: [],
+      userGoals: [],
+      constraints: [],
+      roleDetail: '',
+      research: { questions: [], methods: [], whatSurprised: '', wrongAssumptions: '' },
+      insights: [],
+      principles: [],
+      opportunities: [],
+      strategy: '',
+      hypotheses: [],
+      exploration: '',
+      iterations: '',
+      decisions: [],
+      tradeoffs: [],
+      accessibility: [],
+      collaboration: '',
+      engineering: '',
+      validation: '',
+      results: [],
+      businessImpact: '',
+      userImpact: '',
       reflection: {
-        biggestSurprise: 'Working inside energy transition makes accessibility and clarity non-negotiable — the audience is everyone.',
-        biggestMistake: 'Waiting for perfect clearance before showing any signal; a structured teaser is more honest than silence.',
-        lesson: 'Senior portfolios distinguish confidential process from empty pages.',
-        redesignToday: 'Publish the first cleared St1 case with the same depth as the Greenely research narrative.',
+        biggestSurprise: '',
+        biggestMistake: '',
+        lesson: '',
+        redesignToday: '',
       },
     },
     images: [
       {
-        src: '/cases/st1/01.webp',
-        alt: 'St1 work-in-progress visual frame',
-        caption: 'Work in progress — detailed case narrative pending production clearance',
-      },
-      {
-        src: '/cases/st1/02.webp',
-        alt: 'St1 exploratory product frame',
-        caption: 'Exploratory frame from ongoing St1 product work',
-      },
-      {
-        src: '/cases/st1/03.webp',
-        alt: 'St1 visual study',
-        caption: 'Visual study — public detail limited while shipping',
+        src: '/cases/st1/cover.webp',
+        alt: 'St1 brand visual',
+        caption: 'St1 — public case artifacts published when projects are cleared',
       },
     ],
   },
@@ -624,14 +647,27 @@ export const cases = [
     shortTitle: 'Lidl Weekly Deals',
     client: 'School project',
     year: 'School',
-    status: 'Concept',
+    status: 'Concept · academic',
     summary:
-      'Information-architecture redesign helping seniors and students reach weekly deals faster — a focused e-commerce UX study.',
+      'Information-architecture redesign concept helping seniors and students reach weekly deals faster — an academic e-commerce UX study.',
     heroImage: '/cases/lidl-redesign/cover.webp',
     coverImage: '/cases/lidl-redesign/cover.webp',
     tags: ['E-commerce', 'IA', 'Inclusive design'],
+    kind: 'case',
+    tier: 'secondary',
     featured: false,
     order: 4,
+    brief: {
+      did: 'Contributed UX/IA thinking for a Lidl website redesign concept focused on weekly-deal discovery.',
+      changed: 'Proposed elevating weekly deals in primary navigation and homepage hierarchy.',
+      measured: 'Academic concept — not a Lidl production launch; no public performance metrics.',
+    },
+    insightActions: [
+      {
+        insight: 'Weekly deals are often the destination, not a side promotion.',
+        action: 'Elevate deals in IA for seniors and students seeking speed and clarity.',
+      },
+    ],
     meta: {
       role: 'UX / UI (academic project)',
       team: 'Student team',
@@ -667,7 +703,7 @@ export const cases = [
           'Consideration of inclusive needs (senior readability, student speed)',
         ],
         whatSurprised: `Deal-seeking is often the primary job — treating it as a secondary merchandising module under-serves high-intent users.`,
-        wrongAssumptions: '[Add if original assumptions were documented]',
+        wrongAssumptions: 'Original assumptions were not formally instrumented in this academic sprint.',
       },
       insights: [
         {
@@ -689,7 +725,7 @@ export const cases = [
         'If weekly deals are elevated in IA, time-to-deals drops for seniors and students.',
       ],
       exploration: `Explored homepage and structural treatments that make weekly deals an obvious, fast path rather than a buried campaign.`,
-      iterations: `Refined hierarchy and entry points toward clearer deal access — [Add intermediate artifacts here].`,
+      iterations: `Refined hierarchy and entry points toward clearer deal access within academic constraints.`,
       decisions: [
         {
           title: 'Elevate weekly deals in IA',
@@ -704,12 +740,12 @@ export const cases = [
         },
       ],
       accessibility: [
-        'Inclusive focus on seniors — larger targets, clearer labels, reduced cognitive load',
-        'Contrast and reading order considered in proposed UI — [Add audit detail here]',
+        'Inclusive focus on seniors — clearer labels and reduced cognitive load in the proposed structure',
+        'Contrast and reading order considered in proposed UI',
       ],
       collaboration: `Team-based academic collaboration with shared critique cycles.`,
       engineering: `Concept-level responsive layouts; not production-engineered for Lidl’s stack.`,
-      validation: `[Add usability test results if available]`,
+      validation: 'Academic critique and concept review — not a production A/B test at Lidl.',
       results: [
         {
           label: 'Project type',
@@ -717,11 +753,11 @@ export const cases = [
         },
         {
           label: 'Outcome',
-          value: '[Add measurable outcome here — e.g. timed task success in prototype tests]',
+          value: 'IA concept elevating weekly deals for seniors and students',
         },
       ],
-      businessImpact: `Illustrates how IA choices affect conversion-adjacent behaviors like deal discovery — transferable to retail and e-commerce product work.`,
-      userImpact: `Seniors and students get a straighter path to the offers they came for.`,
+      businessImpact: `Illustrates how IA choices affect deal discovery — transferable thinking for retail and e-commerce product work.`,
+      userImpact: `Seniors and students get a straighter conceptual path to the offers they came for.`,
       reflection: {
         biggestSurprise: 'How often “promotional” content is actually the core product job.',
         biggestMistake: 'Academic projects can over-polish UI before proving IA with timed tasks — I would test earlier.',
@@ -747,6 +783,19 @@ export function getSortedCases() {
   return [...cases].sort((a, b) => a.order - b.order);
 }
 
+/** Case studies shown in Work grids (excludes experience-only profiles). */
+export function getWorkCases() {
+  return getSortedCases().filter((c) => c.kind !== 'experience');
+}
+
+export function getPrimaryCases() {
+  return getWorkCases().filter((c) => c.tier === 'primary');
+}
+
+export function getSecondaryCases() {
+  return getWorkCases().filter((c) => c.tier === 'secondary');
+}
+
 export function getFeaturedCases() {
-  return getSortedCases().filter((c) => c.featured);
+  return getPrimaryCases();
 }

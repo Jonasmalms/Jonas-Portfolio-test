@@ -9,7 +9,7 @@ function About() {
     <>
       <Seo
         title="About"
-        description="Jonas Malm is a Stockholm-based product designer focused on energy systems, decision-dense flows, research, and accessibility."
+        description="Jonas Malm is a Stockholm-based Product Designer (UX/UI) focused on clear, usable, accessible experiences — currently at St1."
       />
       <section className="mx-auto max-w-6xl px-5 pb-10 pt-14 sm:pt-20">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.9fr_1.1fr]">
@@ -29,22 +29,18 @@ function About() {
             </h1>
             <div className="mt-6 space-y-4 text-lg text-text-secondary">
               <p className="m-0">
-                I’m a product designer in Stockholm drawn to problems that demand clarity: data-heavy views,
-                decision-dense flows, and onboardings where every word and step matters.
+                I’m a Product Designer (UX/UI) in Stockholm. I work across the product design process — UX research,
+                user flows, wireframes, high-fidelity prototypes, UI design, accessibility, and usability improvements —
+                with developers and stakeholders.
               </p>
               <p className="m-0">
-                Recent work sits in <strong className="text-text-primary font-semibold">energy and sustainability</strong> —
-                visualizing charging and discharging so non-experts understand it in seconds, and guiding new users
-                through configuration without losing them along the way.
-              </p>
-              <p className="m-0">
-                I work end-to-end: research and hypotheses → information architecture and interaction → prototypes →
-                measurement in production.
+                I’m drawn to problems that demand clarity: data-heavy views, decision-dense flows, and experiences where
+                every word and step matters. Recent focus includes{' '}
+                <strong className="text-text-primary font-semibold">energy and sustainability</strong>.
               </p>
               <p className="m-0">
                 Six years as a Music Designer at Royal Streaming shaped the method: start with the goal and feeling,
-                establish constraints, iterate quickly, validate in the real world — and translate “feels right” into
-                outcomes you can defend.
+                establish constraints, iterate quickly, and validate in the real world.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -58,13 +54,14 @@ function About() {
       <section className="border-y border-border bg-surface-muted/60">
         <div className="mx-auto max-w-6xl px-5 py-16">
           <Reveal>
-            <h2 className="font-display text-3xl font-semibold m-0 mb-10">I believe in</h2>
+            <h2 className="font-display text-3xl font-semibold m-0 mb-10">How I work</h2>
           </Reveal>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {resume.beliefs.map((belief, index) => (
-              <Reveal key={belief} delay={index * 60}>
+            {site.approach.map((item, index) => (
+              <Reveal key={item.title} delay={index * 60}>
                 <p className="font-mono text-xs text-accent m-0 mb-2">0{index + 1}</p>
-                <p className="text-text-primary m-0 text-lg">{belief}</p>
+                <h3 className="font-display text-xl font-semibold m-0 mb-2">{item.title}</h3>
+                <p className="text-text-secondary m-0">{item.body}</p>
               </Reveal>
             ))}
           </div>
@@ -72,58 +69,38 @@ function About() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-        <Reveal>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent m-0">
-            Systems thinking
-          </p>
-          <h2 className="font-display text-3xl font-semibold m-0 mb-4 max-w-2xl text-balance">
-            Components, tokens, and handover that survive contact with engineering
-          </h2>
-          <p className="text-text-secondary m-0 max-w-2xl">
-            I design with variants, states, and naming that scale — not one-off frames. Spacing, typography,
-            and color roles are treated as a system so accessibility and consistency travel with the product.
-            On this portfolio, the same discipline shows up as semantic tokens, reusable UI primitives, and
-            case narratives that document constraints engineers actually have to negotiate.
-          </p>
-        </Reveal>
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {[
-            {
-              title: 'Tokens → components',
-              body: 'Primitive and semantic color, type, and spacing mapped into UI that can evolve without drift.',
-            },
-            {
-              title: 'States, not screenshots',
-              body: 'Selected, empty, error, loading, and accessible alternatives are part of the design — not leftovers.',
-            },
-            {
-              title: 'Docs that save time',
-              body: 'Clear naming and rationale so engineering does not reverse-engineer intent from pixels alone.',
-            },
-          ].map((item, index) => (
-            <Reveal key={item.title} delay={index * 70}>
-              <h3 className="font-display text-lg font-semibold m-0 mb-2">{item.title}</h3>
-              <p className="text-text-secondary m-0 text-sm leading-relaxed">{item.body}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 pb-16 sm:pb-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
           <Reveal>
+            <h2 className="font-display text-3xl font-semibold m-0 mb-4">Currently</h2>
+            <p className="text-text-secondary m-0 max-w-md">
+              <strong className="text-text-primary font-semibold">{site.currentRole.title}</strong> at{' '}
+              {site.currentRole.company}. {site.currentRole.summary}
+            </p>
+            <div className="mt-6">
+              <Button label="Role details" to="/work/st1-energy-transition" variant="secondary" />
+            </div>
+          </Reveal>
+          <Reveal delay={80}>
             <h2 className="font-display text-3xl font-semibold m-0 mb-4">Beyond the screen</h2>
             <p className="text-text-secondary m-0 max-w-md">
               When I’m not designing, I shoot analog photos and play in two indie bands. Music and photography keep
               perspective on whole vs. detail — and the discipline of stripping away until only the essential remains.
             </p>
           </Reveal>
-          <Reveal delay={80}>
-            <h2 className="font-display text-3xl font-semibold m-0 mb-4">Currently</h2>
-            <p className="text-text-secondary m-0 max-w-md">
-              Product Designer at St1 — research, UX/UI, and accessibility for energy transition products. Based in{' '}
-              {site.location}.
-            </p>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-surface-muted/40">
+        <div className="mx-auto max-w-6xl px-5 py-14">
+          <Reveal>
+            <h2 className="font-display text-2xl font-semibold m-0 mb-6">I believe in</h2>
+            <ul className="list-none m-0 p-0 grid gap-4 sm:grid-cols-2">
+              {resume.beliefs.map((belief) => (
+                <li key={belief} className="text-text-secondary">
+                  {belief}
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </section>

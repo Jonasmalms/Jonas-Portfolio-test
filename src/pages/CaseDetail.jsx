@@ -5,7 +5,7 @@ import Reveal from '../components/Reveal/Reveal';
 import Section, { BulletList, Prose } from '../components/Section/Section';
 import Seo from '../components/Seo/Seo';
 import TagList from '../components/TagList/TagList';
-import { getCaseBySlug, getSortedCases } from '../data/cases';
+import { getCaseBySlug, getPrimaryCases, getWorkCases } from '../data/cases';
 
 function MetaItem({ label, value }) {
   return (
@@ -13,6 +13,80 @@ function MetaItem({ label, value }) {
       <dt className="text-xs uppercase tracking-[0.14em] text-text-secondary m-0">{label}</dt>
       <dd className="mt-2 text-sm text-text-primary m-0">{value}</dd>
     </div>
+  );
+}
+
+function ExperienceProfile({ caseItem }) {
+  const exp = caseItem.experience;
+
+  return (
+    <article>
+      <Seo title={caseItem.shortTitle || caseItem.title} description={caseItem.summary} />
+      <header className="border-b border-border">
+        <div className="mx-auto max-w-6xl px-5 pt-12 sm:pt-16 pb-12">
+          <Reveal>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-accent m-0">
+              Current experience · {caseItem.year}
+            </p>
+            <h1 className="font-display max-w-4xl text-4xl sm:text-5xl font-semibold tracking-tight m-0 text-balance">
+              {caseItem.title}
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg text-text-secondary m-0">{caseItem.summary}</p>
+            <div className="mt-6">
+              <TagList tags={caseItem.tags} />
+            </div>
+          </Reveal>
+        </div>
+      </header>
+
+      <Section wide className="!pb-8">
+        <Reveal>
+          <dl className="grid grid-cols-1 gap-8 border-b border-border pb-10 sm:grid-cols-2 lg:grid-cols-4">
+            <MetaItem label="Role" value={caseItem.meta.role} />
+            <MetaItem label="Team" value={caseItem.meta.team} />
+            <MetaItem label="Timeline" value={caseItem.meta.timeline} />
+            <MetaItem label="Context" value={caseItem.meta.platform} />
+          </dl>
+        </Reveal>
+      </Section>
+
+      <Section eyebrow="About the company" title="Where I work">
+        <Reveal>
+          <Prose>
+            <p>{exp.companyIntro}</p>
+          </Prose>
+        </Reveal>
+      </Section>
+
+      <Section eyebrow="Responsibilities" title="What I contribute" className="bg-surface-muted/70">
+        <Reveal>
+          <BulletList items={exp.responsibilities} />
+        </Reveal>
+      </Section>
+
+      <Section eyebrow="Methods" title="How I work in the product design process">
+        <Reveal>
+          <BulletList items={exp.methods} />
+        </Reveal>
+      </Section>
+
+      <Section eyebrow="Confidentiality" title="What is not shown here" className="bg-surface-inverse text-text-inverse">
+        <Reveal>
+          <p className="text-text-inverse-muted m-0 max-w-2xl text-lg leading-relaxed">{exp.note}</p>
+        </Reveal>
+      </Section>
+
+      <Section wide>
+        <Reveal>
+          <p className="text-sm text-text-secondary m-0 mb-6">
+            For detailed process and outcomes, see public case studies from Greenely.
+          </p>
+          <Link to="/work" className="text-accent font-medium">
+            Back to work
+          </Link>
+        </Reveal>
+      </Section>
+    </article>
   );
 }
 
@@ -34,8 +108,15 @@ function CaseDetail() {
     );
   }
 
+  if (caseItem.kind === 'experience') {
+    return <ExperienceProfile caseItem={caseItem} />;
+  }
+
   const s = caseItem.sections;
-  const others = getSortedCases().filter((c) => c.slug !== caseItem.slug).slice(0, 2);
+  const others = getPrimaryCases()
+    .filter((c) => c.slug !== caseItem.slug)
+    .concat(getWorkCases().filter((c) => c.tier === 'secondary' && c.slug !== caseItem.slug))
+    .slice(0, 2);
 
   return (
     <article>
@@ -81,6 +162,25 @@ function CaseDetail() {
           </dl>
         </Reveal>
       </Section>
+
+      {caseItem.brief && (
+        <Section wide eyebrow="Brief" title="What a recruiter should know in 30 seconds" className="!pt-0">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {[
+              { label: 'What I did', value: caseItem.brief.did },
+              { label: 'What changed', value: caseItem.brief.changed },
+              { label: 'How we knew', value: caseItem.brief.measured },
+            ].map((item) => (
+              <Reveal key={item.label}>
+                <div className="border border-border bg-surface-elevated p-5 h-full">
+                  <p className="text-xs uppercase tracking-[0.14em] text-accent m-0">{item.label}</p>
+                  <p className="mt-3 text-text-primary m-0 leading-relaxed">{item.value}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      )}
 
       <Section eyebrow="01 — Context" title="Where this work lived">
         <Reveal>
@@ -144,20 +244,43 @@ function CaseDetail() {
         </div>
       </Section>
 
-      <Section wide eyebrow="07 — Insights" title="Evidence that changed decisions">
-        <div className="grid grid-cols-1 gap-6">
-          {s.insights.map((insight, index) => (
-            <Reveal key={insight.quote} delay={index * 60}>
-              <blockquote className="m-0 border border-border bg-surface-elevated p-6 sm:p-8">
-                <p className="font-display text-xl sm:text-2xl font-medium text-text-primary m-0">
-                  “{insight.quote}”
-                </p>
-                <p className="mt-4 mb-0 text-text-secondary">{insight.implication}</p>
-              </blockquote>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
+      {caseItem.insightActions?.length > 0 && (
+        <Section wide eyebrow="07 — Insight → decision" title="Evidence that changed the design">
+          <div className="grid grid-cols-1 gap-4">
+            {caseItem.insightActions.map((pair, index) => (
+              <Reveal key={pair.insight} delay={index * 50}>
+                <div className="grid grid-cols-1 gap-4 border border-border bg-surface-elevated p-5 sm:grid-cols-2 sm:gap-8">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.14em] text-text-secondary m-0">Insight</p>
+                    <p className="mt-2 text-text-primary m-0 font-medium">{pair.insight}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.14em] text-accent m-0">Decision</p>
+                    <p className="mt-2 text-text-secondary m-0">{pair.action}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {s.insights?.length > 0 && (
+        <Section wide eyebrow="Quotes" title="Voice of the user">
+          <div className="grid grid-cols-1 gap-6">
+            {s.insights.map((insight, index) => (
+              <Reveal key={insight.quote} delay={index * 60}>
+                <blockquote className="m-0 border border-border bg-surface-elevated p-6 sm:p-8">
+                  <p className="font-display text-xl sm:text-2xl font-medium text-text-primary m-0">
+                    “{insight.quote}”
+                  </p>
+                  <p className="mt-4 mb-0 text-text-secondary">{insight.implication}</p>
+                </blockquote>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      )}
 
       <Section eyebrow="08 — Principles" title="Design principles we held ourselves to">
         <Reveal>
@@ -173,8 +296,12 @@ function CaseDetail() {
           <Prose>
             <p>{s.strategy}</p>
           </Prose>
-          <h3 className="font-display text-lg font-semibold m-0 mb-3 mt-8">Hypotheses</h3>
-          <BulletList items={s.hypotheses} />
+          {s.hypotheses?.length > 0 && (
+            <>
+              <h3 className="font-display text-lg font-semibold m-0 mb-3 mt-8">Hypotheses</h3>
+              <BulletList items={s.hypotheses} />
+            </>
+          )}
         </Reveal>
       </Section>
 
@@ -221,18 +348,20 @@ function CaseDetail() {
         </Reveal>
       </Section>
 
-      <Section eyebrow="13 — Accessibility" title="Inclusive decisions" className="bg-surface-inverse text-text-inverse">
-        <Reveal>
-          <ul className="list-none m-0 p-0 space-y-4">
-            {s.accessibility.map((item) => (
-              <li key={item} className="relative pl-5 text-text-inverse-muted">
-                <span className="absolute left-0 top-2 h-1.5 w-1.5 rounded-full bg-teal-400" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </Section>
+      {s.accessibility?.length > 0 && (
+        <Section eyebrow="13 — Accessibility" title="Inclusive decisions" className="bg-surface-inverse text-text-inverse">
+          <Reveal>
+            <ul className="list-none m-0 p-0 space-y-4">
+              {s.accessibility.map((item) => (
+                <li key={item} className="relative pl-5 text-text-inverse-muted">
+                  <span className="absolute left-0 top-2 h-1.5 w-1.5 rounded-full bg-teal-400" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </Section>
+      )}
 
       <Section wide eyebrow="14 — Collaboration & engineering" title="How the team shipped">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2">

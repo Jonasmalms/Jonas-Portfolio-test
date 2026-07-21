@@ -55,16 +55,18 @@ function Resume() {
           </ol>
         </Reveal>
 
-        <Reveal className="mt-14">
-          <h2 className="font-display text-2xl font-semibold m-0 mb-4">Education</h2>
-          {resume.education.map((ed) => (
-            <div key={ed.school} className="border-t border-border pt-6">
-              <p className="font-medium m-0">{ed.school}</p>
-              <p className="text-text-secondary m-0 mt-1">{ed.detail}</p>
-              <p className="text-sm text-text-secondary m-0 mt-1">{ed.period}</p>
-            </div>
-          ))}
-        </Reveal>
+        {resume.education?.length > 0 && (
+          <Reveal className="mt-14">
+            <h2 className="font-display text-2xl font-semibold m-0 mb-4">Education</h2>
+            {resume.education.map((ed) => (
+              <div key={ed.school} className="border-t border-border pt-6">
+                <p className="font-medium m-0">{ed.school}</p>
+                <p className="text-text-secondary m-0 mt-1">{ed.detail}</p>
+                <p className="text-sm text-text-secondary m-0 mt-1">{ed.period}</p>
+              </div>
+            ))}
+          </Reveal>
+        )}
 
         <Reveal className="mt-14">
           <h2 className="font-display text-2xl font-semibold m-0 mb-6">Skills</h2>

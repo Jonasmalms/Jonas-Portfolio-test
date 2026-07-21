@@ -23,14 +23,14 @@ export function getRouteMeta(url) {
     return {
       title: title('Work'),
       description:
-        'Selected product design case studies — energy systems, research-led battery UX, data visualization, onboarding, and accessibility.',
+        'Selected UX/UI case studies — research-led battery UX, data visualization, onboarding, and accessibility-minded product design.',
     };
   }
   if (path === '/about') {
     return {
       title: title('About'),
       description:
-        'Jonas Malm is a Stockholm-based product designer focused on energy systems, decision-dense flows, research, and accessibility.',
+        'Jonas Malm is a Stockholm-based Product Designer (UX/UI) focused on clear, usable, accessible experiences — currently at St1.',
     };
   }
   if (path === '/resume') {

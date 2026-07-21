@@ -3,12 +3,12 @@ import Button from '../components/Button/Button';
 import CaseCard from '../components/CaseCard/CaseCard';
 import Reveal from '../components/Reveal/Reveal';
 import Seo from '../components/Seo/Seo';
-import { getFeaturedCases, getSortedCases } from '../data/cases';
+import { getPrimaryCases, getSecondaryCases } from '../data/cases';
 import { site } from '../data/site';
 
 function Home() {
-  const featured = getFeaturedCases();
-  const rest = getSortedCases().filter((c) => !c.featured);
+  const primary = getPrimaryCases();
+  const secondary = getSecondaryCases();
 
   return (
     <>
@@ -28,7 +28,7 @@ function Home() {
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Button label="View selected work" to="/work" variant="primary" />
-              <Button label="About Jonas" to="/about" variant="secondary" />
+              <Button label="Resume" to="/resume" variant="secondary" />
             </div>
           </Reveal>
 
@@ -42,10 +42,10 @@ function Home() {
               <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/20 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
                 <p className="m-0 text-xs font-semibold uppercase tracking-[0.16em] text-teal-400">
-                  Featured · Greenely
+                  Selected proof · Greenely
                 </p>
                 <p className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-white m-0 max-w-xl">
-                  Visualizing bi-directional battery behavior for non-experts
+                  Making battery behavior understandable for non-experts
                 </p>
                 <Link
                   to="/work/greenely-history-graph"
@@ -64,34 +64,34 @@ function Home() {
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
               <div>
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent m-0">Work</p>
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent m-0">
+                  Selected work
+                </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight m-0">
-                  Evidence over adjectives
+                  Two proofs of process and craft
                 </h2>
+                <p className="mt-3 max-w-xl text-text-secondary m-0">
+                  Deep case studies first. Academic and supporting work sits secondary.
+                </p>
               </div>
-              <Button label="All projects" to="/work" variant="ghost" />
+              <Button label="All work" to="/work" variant="ghost" />
             </div>
           </Reveal>
-          <div className="grid grid-cols-1 gap-12 sm:grid-cols-2">
-            {featured.map((caseItem, index) => (
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
+            {primary.map((caseItem, index) => (
               <CaseCard key={caseItem.slug} caseItem={caseItem} featured={index === 0} index={index} />
             ))}
           </div>
-          {rest.length > 0 && (
-            <div className="mt-16 grid grid-cols-1 gap-12 sm:grid-cols-2">
-              {rest.map((caseItem, index) => (
-                <CaseCard key={caseItem.slug} caseItem={caseItem} index={index} />
-              ))}
-            </div>
-          )}
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
+      <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
         <Reveal>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent m-0">Approach</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent m-0">
+            What I do
+          </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight m-0 max-w-2xl text-balance">
-            How I create value on product teams
+            Broad UX/UI capability across the product design process
           </h2>
         </Reveal>
         <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2">
@@ -105,14 +105,50 @@ function Home() {
         </div>
       </section>
 
+      <section className="border-y border-border bg-surface-muted/50">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+          <Reveal>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent m-0">
+              Currently
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight m-0">
+              {site.currentRole.title} · {site.currentRole.company}
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg text-text-secondary m-0">{site.currentRole.summary}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button label="Read role details" to="/work/st1-energy-transition" variant="secondary" />
+              <Button label="View resume" to="/resume" variant="ghost" />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {secondary.length > 0 && (
+        <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+          <Reveal>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent m-0">
+              Also in the archive
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight m-0 mb-10">
+              Supporting and earlier work
+            </h2>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-12 sm:grid-cols-2">
+            {secondary.map((caseItem, index) => (
+              <CaseCard key={caseItem.slug} caseItem={caseItem} index={index} />
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="border-t border-border bg-surface-inverse text-text-inverse">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-16 sm:flex-row sm:items-end sm:justify-between sm:py-20">
           <div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight m-0 text-balance">
-              Hiring for clarity in complex products?
+              Looking for clear, accessible UX/UI?
             </h2>
             <p className="mt-4 max-w-xl text-text-inverse-muted m-0">
-              I help teams turn research into roadmap decisions — and roadmap decisions into interfaces people can trust.
+              I bring research, interface craft, and accessibility into the same product process — with developers and stakeholders, not around them.
             </p>
           </div>
           <Button label="Get in touch" to="/contact" variant="inverse" />
