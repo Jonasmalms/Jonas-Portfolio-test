@@ -1,29 +1,44 @@
 import { Link } from 'react-router-dom';
 import TagList from '../TagList/TagList';
+import Reveal from '../Reveal/Reveal';
 
-function CaseCard({ slug, title, summary, coverImage, tags, featured = false }) {
-    return (
-        <Link
-            to={`/cases/${slug}`}
-            className={`group block bg-card rounded-lg overflow-hidden ring-1 ring-cream-300 hover:ring-accent transition-all duration-200 hover:shadow-md ${
-                featured ? 'sm:col-span-2' : ''
-            }`}
+function CaseCard({ caseItem, featured = false, index = 0 }) {
+  return (
+    <Reveal delay={index * 80} className={featured ? 'sm:col-span-2' : ''}>
+      <Link
+        to={`/work/${caseItem.slug}`}
+        className="group block no-underline text-inherit focus-visible:outline-offset-4"
+      >
+        <div
+          className={`relative overflow-hidden bg-slate-900 ${
+            featured ? 'aspect-[16/9] sm:aspect-[21/9]' : 'aspect-[4/3]'
+          }`}
         >
-            <div className={`overflow-hidden bg-surface-elevated ${featured ? 'aspect-[21/9]' : 'aspect-video'}`}>
-                <img
-                    src={coverImage}
-                    alt={title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                />
-            </div>
-            <div className="p-5">
-                <h3 className="text-xl font-medium text-text-primary mb-2">{title}</h3>
-                <p className="text-base text-text-secondary mb-4">{summary}</p>
-                <TagList tags={tags} />
-            </div>
-        </Link>
-    );
+          <img
+            src={caseItem.coverImage}
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover opacity-95 transition duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
+          <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
+            <p className="m-0 text-xs font-medium uppercase tracking-[0.14em] text-teal-400">
+              {caseItem.client}
+              {caseItem.teaser ? ' · Confidential' : ''}
+            </p>
+            <p className="m-0 text-xs text-stone-200/90">{caseItem.year}</p>
+          </div>
+        </div>
+        <div className="pt-5">
+          <h3 className="font-display text-2xl font-semibold tracking-tight text-text-primary m-0 group-hover:text-accent transition-colors">
+            {caseItem.shortTitle || caseItem.title}
+          </h3>
+          <p className="mt-2 mb-4 max-w-2xl text-base text-text-secondary">{caseItem.summary}</p>
+          <TagList tags={caseItem.tags} />
+        </div>
+      </Link>
+    </Reveal>
+  );
 }
 
 export default CaseCard;
