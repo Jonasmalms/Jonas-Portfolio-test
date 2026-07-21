@@ -1,29 +1,39 @@
-// Button.jsx — Reusable button component.
-// Props: label (text), variant ("secondary" | "primary"), href (optional — renders as link)
+import { Link } from 'react-router-dom';
 
-function Button({ label, variant = "secondary", href }) {
-    const base = "inline-block mt-auto w-fit rounded-full px-6 py-3.5 text-base font-medium cursor-pointer border-none transition-colors duration-200 no-underline text-center";
+const variants = {
+  primary:
+    'bg-btn-primary text-text-inverse hover:bg-btn-primary-hover border border-transparent',
+  secondary:
+    'bg-transparent text-text-primary border border-border hover:border-slate-700 hover:bg-btn-secondary-hover',
+  ghost: 'bg-transparent text-text-primary border border-transparent hover:bg-stone-100',
+  inverse:
+    'bg-text-inverse text-slate-900 hover:bg-stone-100 border border-transparent',
+};
 
-    const variants = {
-        secondary: "bg-btn-secondary text-text-primary hover:bg-btn-secondary-hover",
-        primary:   "bg-btn-primary text-white hover:bg-btn-primary-hover",
-    };
+function Button({ label, variant = 'primary', to, href, type = 'button', className = '', ...props }) {
+  const classes = `inline-flex items-center justify-center gap-2 px-5 py-3 text-[0.95rem] font-medium tracking-tight transition-colors duration-200 no-underline rounded-md ${variants[variant]} ${className}`;
 
-    const className = `${base} ${variants[variant]}`;
-
-    if (href) {
-        return (
-            <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-                {label}
-            </a>
-        );
-    }
-
+  if (to) {
     return (
-        <button type="button" className={className}>
-            {label}
-        </button>
+      <Link to={to} className={classes} {...props}>
+        {label}
+      </Link>
     );
+  }
+
+  if (href) {
+    return (
+      <a href={href} className={classes} {...props}>
+        {label}
+      </a>
+    );
+  }
+
+  return (
+    <button type={type} className={classes} {...props}>
+      {label}
+    </button>
+  );
 }
 
 export default Button;

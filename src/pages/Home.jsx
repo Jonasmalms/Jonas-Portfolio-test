@@ -1,72 +1,125 @@
+import { Link } from 'react-router-dom';
+import Button from '../components/Button/Button';
 import CaseCard from '../components/CaseCard/CaseCard';
-import { getSortedCases } from '../data/cases';
-
-const skills = [
-    { category: 'Design', items: ['Figma', 'UX research', 'Design systems', 'Branding'] },
-    { category: 'Frontend', items: ['React', 'Tailwind CSS', 'HTML/CSS', 'Vite'] },
-    { category: 'Tools', items: ['Git', 'VS Code', 'Cursor'] },
-];
+import Reveal from '../components/Reveal/Reveal';
+import Seo from '../components/Seo/Seo';
+import { getFeaturedCases, getSortedCases } from '../data/cases';
+import { site } from '../data/site';
 
 function Home() {
-    const cases = getSortedCases();
+  const featured = getFeaturedCases();
+  const rest = getSortedCases().filter((c) => !c.featured);
 
-    return (
-        <>
-            <section className="max-w-5xl mx-auto px-5 py-16 sm:py-24">
-                <p className="text-sm text-text-secondary mb-3">Portfolio</p>
-                <h1 className="font-display text-4xl sm:text-5xl font-medium text-text-primary mb-4 max-w-2xl">
-                    I design and build thoughtful digital experiences.
-                </h1>
-                <p className="text-lg text-text-secondary max-w-xl">
-                    Selected case studies in UX, product design, and frontend development.
+  return (
+    <>
+      <Seo />
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 grid-atmosphere" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 sm:pb-28 sm:pt-24">
+          <Reveal>
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-accent m-0">
+              {site.positioning.eyebrow}
+            </p>
+            <h1 className="font-display max-w-4xl text-5xl font-semibold leading-[1.05] tracking-tight text-text-primary sm:text-6xl md:text-7xl m-0 text-balance">
+              {site.positioning.headline}
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg text-text-secondary sm:text-xl m-0">
+              {site.positioning.subhead}
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Button label="View selected work" to="/work" variant="primary" />
+              <Button label="About Jonas" to="/about" variant="secondary" />
+            </div>
+          </Reveal>
+
+          <Reveal delay={120} className="mt-16 sm:mt-20">
+            <div className="relative overflow-hidden bg-slate-900 aspect-[16/10] sm:aspect-[21/9]">
+              <img
+                src="/cases/greenely-history/cover.webp"
+                alt="Greenely battery history visualization — selected work preview"
+                className="h-full w-full object-cover opacity-90"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/20 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+                <p className="m-0 text-xs font-semibold uppercase tracking-[0.16em] text-teal-400">
+                  Featured · Greenely
                 </p>
-            </section>
-
-            <section id="work" className="scroll-mt-20 max-w-5xl mx-auto px-5 pb-20">
-                <h2 className="text-2xl font-medium text-text-primary mb-8">Selected work</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    {cases.map((caseItem) => (
-                        <CaseCard key={caseItem.slug} {...caseItem} />
-                    ))}
-                </div>
-            </section>
-
-            <section id="skills" className="scroll-mt-20 bg-card border-y border-cream-300">
-                <div className="max-w-5xl mx-auto px-5 py-16">
-                    <h2 className="text-2xl font-medium text-text-primary mb-8">Skills</h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-                        {skills.map((group) => (
-                            <div key={group.category}>
-                                <h3 className="text-sm font-medium text-text-secondary uppercase tracking-wide mb-3">
-                                    {group.category}
-                                </h3>
-                                <ul className="list-none p-0 m-0 space-y-2">
-                                    {group.items.map((item) => (
-                                        <li key={item} className="text-base text-text-primary">
-                                            {item}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            <section id="contact" className="scroll-mt-20 max-w-5xl mx-auto px-5 py-16">
-                <h2 className="text-2xl font-medium text-text-primary mb-4">Get in touch</h2>
-                <p className="text-base text-text-secondary mb-6">
-                    Open to collaborations and new opportunities.
+                <p className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-white m-0 max-w-xl">
+                  Visualizing bi-directional battery behavior for non-experts
                 </p>
-                <a
-                    href="mailto:hello@example.com"
-                    className="inline-block text-accent hover:underline text-base font-medium"
+                <Link
+                  to="/work/greenely-history-graph"
+                  className="mt-4 inline-flex text-sm font-medium text-stone-100 underline-offset-4 hover:underline"
                 >
-                    hello@example.com
-                </a>
-            </section>
-        </>
-    );
+                  Read the case study
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-surface-elevated/60">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent m-0">Work</p>
+                <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight m-0">
+                  Evidence over adjectives
+                </h2>
+              </div>
+              <Button label="All projects" to="/work" variant="ghost" />
+            </div>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-12 sm:grid-cols-2">
+            {featured.map((caseItem, index) => (
+              <CaseCard key={caseItem.slug} caseItem={caseItem} featured={index === 0} index={index} />
+            ))}
+          </div>
+          {rest.length > 0 && (
+            <div className="mt-16 grid grid-cols-1 gap-12 sm:grid-cols-2">
+              {rest.map((caseItem, index) => (
+                <CaseCard key={caseItem.slug} caseItem={caseItem} index={index} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
+        <Reveal>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent m-0">Approach</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight m-0 max-w-2xl text-balance">
+            How I create value on product teams
+          </h2>
+        </Reveal>
+        <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2">
+          {site.approach.map((item, index) => (
+            <Reveal key={item.title} delay={index * 70}>
+              <p className="font-mono text-xs text-accent m-0 mb-3">0{index + 1}</p>
+              <h3 className="font-display text-xl font-semibold m-0 mb-3">{item.title}</h3>
+              <p className="text-text-secondary m-0 max-w-md">{item.body}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-surface-inverse text-text-inverse">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-16 sm:flex-row sm:items-end sm:justify-between sm:py-20">
+          <div>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight m-0 text-balance">
+              Hiring for clarity in complex products?
+            </h2>
+            <p className="mt-4 max-w-xl text-text-inverse-muted m-0">
+              I help teams turn research into roadmap decisions — and roadmap decisions into interfaces people can trust.
+            </p>
+          </div>
+          <Button label="Get in touch" to="/contact" variant="inverse" />
+        </div>
+      </section>
+    </>
+  );
 }
 
 export default Home;
