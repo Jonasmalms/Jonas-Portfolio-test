@@ -2,7 +2,7 @@
  * Full-bleed figure with a craft annotation rail.
  * Callouts sit beside/below the image — not as floating badges on the media.
  */
-function AnnotatedFigure({ image, index = 0, featured = false }) {
+function AnnotatedFigure({ image, index = 0 }) {
   const callouts = image.callouts?.length ? image.callouts : null;
 
   return (
@@ -10,16 +10,14 @@ function AnnotatedFigure({ image, index = 0, featured = false }) {
       <button
         type="button"
         onClick={image.onExpand}
-        className="group relative block w-full overflow-hidden border-0 bg-slate-900 p-0 text-left cursor-zoom-in ring-1 ring-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+        className="group relative block w-full overflow-hidden border-0 bg-surface p-0 text-left cursor-zoom-in ring-1 ring-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
       >
         <img
           src={image.src}
           alt={image.alt}
           loading={index === 0 ? 'eager' : 'lazy'}
           decoding="async"
-          className={`block w-full h-auto transition duration-500 group-hover:opacity-95 ${
-            featured || index === 0 ? 'min-h-[240px] object-cover object-top sm:min-h-[420px]' : ''
-          }`}
+          className="block w-full h-auto transition duration-500 group-hover:opacity-95"
         />
         <span className="pointer-events-none absolute bottom-3 right-3 bg-slate-950/75 px-2.5 py-1 text-xs text-stone-100 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
           Expand

@@ -34,11 +34,11 @@ function Home() {
           </Reveal>
 
           <Reveal delay={120} className="mt-16 sm:mt-20">
-            <div className="overflow-hidden bg-slate-900 aspect-[16/10] sm:aspect-[21/9] ring-1 ring-border">
+            <div className="overflow-hidden bg-black aspect-[16/10] sm:aspect-[21/9] ring-1 ring-border">
               <img
                 src="/cases/greenely-history/cover.webp"
                 alt="Greenely battery history visualization — selected work preview"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
             </div>
             <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
