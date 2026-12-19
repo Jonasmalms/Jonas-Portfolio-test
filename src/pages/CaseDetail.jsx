@@ -37,11 +37,11 @@ function CaseHeader({ caseItem, eyebrow }) {
 
       <Reveal delay={100} className="mt-10 sm:mt-14">
         <div className="mx-auto max-w-6xl px-5 pb-0">
-          <div className="overflow-hidden bg-slate-900 ring-1 ring-border">
+          <div className="overflow-hidden bg-surface ring-1 ring-border">
             <img
               src={caseItem.heroImage}
               alt=""
-              className="block w-full h-auto max-h-[82vh] object-cover object-top"
+              className="block w-full h-auto"
             />
           </div>
         </div>

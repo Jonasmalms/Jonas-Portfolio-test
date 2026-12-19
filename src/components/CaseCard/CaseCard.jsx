@@ -10,7 +10,7 @@ function CaseCard({ caseItem, featured = false, index = 0 }) {
         className="group block no-underline text-inherit focus-visible:outline-offset-4"
       >
         <div
-          className={`relative overflow-hidden bg-slate-900 ${
+          className={`relative overflow-hidden bg-black ${
             featured ? 'aspect-[16/9] sm:aspect-[21/9]' : 'aspect-[4/3]'
           }`}
         >
@@ -18,7 +18,7 @@ function CaseCard({ caseItem, featured = false, index = 0 }) {
             src={caseItem.coverImage}
             alt=""
             loading="lazy"
-            className="h-full w-full object-cover opacity-95 transition duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
+            className="h-full w-full object-contain opacity-95 transition duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
           <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">

@@ -14,11 +14,11 @@ function About() {
       <section className="mx-auto max-w-6xl px-5 pb-10 pt-14 sm:pt-20">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
-            <div className="overflow-hidden bg-slate-900">
+            <div className="overflow-hidden bg-surface-muted">
               <img
                 src="/about/portrait.webp"
                 alt="Portrait of Jonas Malm"
-                className="block w-full h-auto object-cover"
+                className="block w-full h-auto"
               />
             </div>
           </Reveal>
